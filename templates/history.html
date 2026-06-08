@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audit History</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-dark: #333333;
+            --border-color: #e0e0e0;
+            --red-verdict: #e35d6a;
+            --yellow-verdict: #ffc107;
+            --green-verdict: #28a745;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 40px;
+            color: var(--text-dark);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto 20px auto;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .back-btn {
+            background-color: #1a1c23;
+            color: white;
+            padding: 8px 16px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+        }
+
+        .audit-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            max-width: 1100px;
+            margin: 0 auto;
+            overflow: hidden;
+            padding: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead tr {
+            background-color: #1a1c23;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        th {
+            padding: 15px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* Styling for the first row corners to match the card */
+        th:first-child { border-top-left-radius: 10px; }
+        th:last-child { border-top-right-radius: 10px; }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 14px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .id-cell { color: #888; font-weight: 500; }
+        .headline-cell { font-weight: 600; color: #222; }
+
+        /* Badge Styling */
+        .badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            display: inline-block;
+            text-align: center;
+            min-width: 130px;
+        }
+
+        .bg-red { background-color: var(--red-verdict); }
+        .bg-yellow { background-color: var(--yellow-verdict); color: #000; }
+        .bg-green { background-color: var(--green-verdict); }
+
+        .delete-btn {
+            color: #e35d6a;
+            text-decoration: none;
+            border: 1px solid #f5c6cb;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .delete-btn:hover {
+            background-color: #f8d7da;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <h1>Audit History</h1>
+        <a href="/" class="back-btn">← Back</a>
+    </div>
+
+    <div class="audit-card">
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 50px;">ID</th>
+                    <th>Headline</th>
+                    <th style="width: 80px;">Risk %</th>
+                    <th style="width: 160px;">Verdict</th>
+                    <th style="width: 80px;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in reports %}
+                <tr>
+                    <td class="id-cell">#{{ row[0] }}</td>
+                    <td class="headline-cell">{{ row[1][:70] }}{% if row[1]|length > 70 %}...{% endif %}</td>
+                    <td>{{ row[2] }}%</td>
+                    <td>
+                        {% if row[2] >= 50 %}
+                            <span class="badge bg-red">Likely Fake / High Risk</span>
+                        {% elif row[2] >= 35 %}
+                            <span class="badge bg-yellow">Suspicious / Unverified</span>
+                        {% else %}
+                            <span class="badge bg-green">Likely Real / Trusted</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="/delete/{{ row[0] }}" class="delete-btn" onclick="return confirm('Confirm Delete?')">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>

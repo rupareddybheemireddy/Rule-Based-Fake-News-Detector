@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Diagnostic Report</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .report-card { border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); border: none; }
+        .reason-box { border-left: 5px solid {{color}}; background: #fdfdfd; padding: 20px; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-light p-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card report-card p-5 text-center bg-white">
+                    <h5 class="text-muted text-uppercase fw-bold">Credibility Risk Score</h5>
+                    <h1 class="display-1 fw-bold" style="color: {{color}}">{{score}}%</h1>
+                    <h3 class="fw-bold mb-4" style="color: {{color}}">{{label}}</h3>
+                    
+                    <div class="progress mb-4" style="height: 15px; border-radius: 10px;">
+                        <div class="progress-bar shadow-sm" style="width: {{score}}%; background-color: {{color}};"></div>
+                    </div>
+
+                    <div class="text-start bg-light p-4 rounded mb-4">
+                        <p class="mb-1"><strong>Analyzing:</strong> {{headline}}</p>
+                        <p class="mb-0"><strong>Declared Source:</strong> {{source}}</p>
+                    </div>
+
+                    <div class="reason-box text-start">
+                        <h6 class="fw-bold mb-3">AI Diagnostic Reasons:</h6>
+                        <p class="text-dark small" style="line-height: 1.8;">{{explanation}}</p>
+                    </div>
+
+                    <a href="/" class="btn btn-dark w-100 mt-4 py-3 fw-bold">BACK TO SYSTEM</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

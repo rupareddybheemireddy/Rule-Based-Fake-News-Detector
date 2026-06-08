@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Analytics</title>
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --dark-card: #212529;
+            --green-card: #198754;
+            --yellow-card: #ffc107;
+            --red-card: #dc3545;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 40px;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto 40px auto;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 800;
+            color: #1a1c23;
+            text-transform: uppercase;
+            margin: 0;
+        }
+
+        .scanner-btn {
+            background: white;
+            border: 1px solid #333;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .scanner-btn:hover {
+            background-color: #f0f0f0;
+        }
+
+        /* Top Cards Layout */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto 30px auto;
+        }
+
+        .stat-card {
+            padding: 30px 20px;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .stat-card h3 {
+            margin: 0 0 10px 0;
+            font-size: 16px;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+
+        .stat-card .value {
+            font-size: 48px;
+            font-weight: 800;
+        }
+
+        .bg-dark { background-color: var(--dark-card); }
+        .bg-green { background-color: var(--green-card); }
+        .bg-yellow { background-color: var(--yellow-card); color: #212529; }
+        .bg-red { background-color: var(--red-card); }
+
+        /* Trend Distribution Section */
+        .trend-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .trend-container h2 {
+            margin-top: 0;
+            font-size: 22px;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+
+        /* The Horizontal Progress Bar */
+        .progress-stack {
+            display: flex;
+            height: 50px;
+            width: 100%;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .bar-segment {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            transition: width 0.5s ease;
+        }
+
+        .label-black { color: #212529; }
+
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <h1>System Analytics</h1>
+        <a href="/" class="scanner-btn">Return to Scanner</a>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card bg-dark">
+            <h3>Total Investigations</h3>
+            <div class="value">{{ total }}</div>
+        </div>
+        <div class="stat-card bg-green">
+            <h3>Verified Real</h3>
+            <div class="value">{{ real }}</div>
+        </div>
+        <div class="stat-card bg-yellow">
+            <h3>Suspicious Cases</h3>
+            <div class="value">{{ suspicious }}</div>
+        </div>
+        <div class="stat-card bg-red">
+            <h3>Likely Fake</h3>
+            <div class="value">{{ fake }}</div>
+        </div>
+    </div>
+
+    <div class="trend-container">
+        <h2>Data Trend Distribution</h2>
+        
+        <div class="progress-stack">
+            <div class="bar-segment bg-green" style="width: {{ r_per }}%;">
+                {{ r_per|round(1) }}% Real
+            </div>
+            
+            <div class="bar-segment bg-yellow label-black" style="width: {{ s_per }}%;">
+                {{ s_per|round(1) }}% Suspicious
+            </div>
+            
+            <div class="bar-segment bg-red" style="width: {{ f_per }}%;">
+                {{ f_per|round(1) }}% Fake
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
