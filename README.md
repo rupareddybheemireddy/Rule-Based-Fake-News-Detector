@@ -1,58 +1,55 @@
-# Rule-Based Fake News Detector
+# 📰 Rule-Based Fake News Detector
 
 A rule-based fake news detection system that analyzes news articles using predefined credibility rules, linguistic patterns, and content analysis techniques to identify potentially misleading or false information.
 
-## Features
+The system focuses on providing **transparent and explainable results** by evaluating news content through predefined rules instead of relying on a black-box machine learning model.
 
-- Rule-based fake news detection
-- News credibility analysis
-- Analytics dashboard
-- Analysis history tracking
-- Transparent and explainable results
-- Web-based interface using Flask
+---
 
-## Technologies Used
+## ✨ Features
+
+- 📰 Rule-based fake news detection
+- 🔍 News credibility analysis
+- 📊 Analytics dashboard
+- 🕒 Analysis history tracking
+- 🔎 Detailed analysis reports
+- 💡 Transparent and explainable results
+- 🌐 Web-based interface using Flask
+- 💾 SQLite database integration
+
+---
+
+## 🛠️ Technologies Used
+
+### Backend
 
 - Python
 - Flask
+
+### Frontend
+
 - HTML
 - CSS
+
+### Database
+
 - SQLite
 
-## Project Structure
+---
 
-```
-Rule-Based-Fake-News-Detector/
-│
-├── app.py
-├── news.db
-├── templates/
-│   ├── index.html
-│   ├── dashboard.html
-│   ├── history.html
-│   └── report.html
-```
+## ⚙️ How It Works
 
-## How to Run
+The system analyzes a news article using predefined credibility rules and linguistic patterns.
 
-1. Install dependencies:
-   ```bash
-   pip install flask
-   ```
-
-2. Run the application:
-   ```bash
-   python app.py
-   ```
-
-3. Open:
-   ```
-   http://127.0.0.1:5000
-   ```
-
-## Future Improvements
-
-- Machine learning integration
-- Fact-checking API support
-- Multi-language news analysis
-- Enhanced credibility scoring
+```text
+User enters a news article
+          ↓
+Content analysis
+          ↓
+Credibility rules are applied
+          ↓
+Linguistic patterns are analyzed
+          ↓
+Result is generated
+          ↓
+Analysis is stored in history
